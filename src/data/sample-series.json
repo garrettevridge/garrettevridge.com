@@ -1,0 +1,202 @@
+[
+ {
+  "year": 2005,
+  "group": "Series A",
+  "value": 100
+ },
+ {
+  "year": 2005,
+  "group": "Series B",
+  "value": 100
+ },
+ {
+  "year": 2006,
+  "group": "Series A",
+  "value": 97.5
+ },
+ {
+  "year": 2006,
+  "group": "Series B",
+  "value": 109.4
+ },
+ {
+  "year": 2007,
+  "group": "Series A",
+  "value": 98.4
+ },
+ {
+  "year": 2007,
+  "group": "Series B",
+  "value": 104.2
+ },
+ {
+  "year": 2008,
+  "group": "Series A",
+  "value": 104.6
+ },
+ {
+  "year": 2008,
+  "group": "Series B",
+  "value": 105.9
+ },
+ {
+  "year": 2009,
+  "group": "Series A",
+  "value": 106.1
+ },
+ {
+  "year": 2009,
+  "group": "Series B",
+  "value": 112.3
+ },
+ {
+  "year": 2010,
+  "group": "Series A",
+  "value": 113.1
+ },
+ {
+  "year": 2010,
+  "group": "Series B",
+  "value": 114.4
+ },
+ {
+  "year": 2011,
+  "group": "Series A",
+  "value": 119.5
+ },
+ {
+  "year": 2011,
+  "group": "Series B",
+  "value": 118.6
+ },
+ {
+  "year": 2012,
+  "group": "Series A",
+  "value": 128.3
+ },
+ {
+  "year": 2012,
+  "group": "Series B",
+  "value": 113.7
+ },
+ {
+  "year": 2013,
+  "group": "Series A",
+  "value": 130.8
+ },
+ {
+  "year": 2013,
+  "group": "Series B",
+  "value": 119.6
+ },
+ {
+  "year": 2014,
+  "group": "Series A",
+  "value": 138.5
+ },
+ {
+  "year": 2014,
+  "group": "Series B",
+  "value": 110.1
+ },
+ {
+  "year": 2015,
+  "group": "Series A",
+  "value": 146.4
+ },
+ {
+  "year": 2015,
+  "group": "Series B",
+  "value": 110.5
+ },
+ {
+  "year": 2016,
+  "group": "Series A",
+  "value": 159
+ },
+ {
+  "year": 2016,
+  "group": "Series B",
+  "value": 118.4
+ },
+ {
+  "year": 2017,
+  "group": "Series A",
+  "value": 157.3
+ },
+ {
+  "year": 2017,
+  "group": "Series B",
+  "value": 119.9
+ },
+ {
+  "year": 2018,
+  "group": "Series A",
+  "value": 170.8
+ },
+ {
+  "year": 2018,
+  "group": "Series B",
+  "value": 125.6
+ },
+ {
+  "year": 2019,
+  "group": "Series A",
+  "value": 179.8
+ },
+ {
+  "year": 2019,
+  "group": "Series B",
+  "value": 128.8
+ },
+ {
+  "year": 2020,
+  "group": "Series A",
+  "value": 194.9
+ },
+ {
+  "year": 2020,
+  "group": "Series B",
+  "value": 140.6
+ },
+ {
+  "year": 2021,
+  "group": "Series A",
+  "value": 198.8
+ },
+ {
+  "year": 2021,
+  "group": "Series B",
+  "value": 137.4
+ },
+ {
+  "year": 2022,
+  "group": "Series A",
+  "value": 213.8
+ },
+ {
+  "year": 2022,
+  "group": "Series B",
+  "value": 134.1
+ },
+ {
+  "year": 2023,
+  "group": "Series A",
+  "value": 212.3
+ },
+ {
+  "year": 2023,
+  "group": "Series B",
+  "value": 130.1
+ },
+ {
+  "year": 2024,
+  "group": "Series A",
+  "value": 217.9
+ },
+ {
+  "year": 2024,
+  "group": "Series B",
+  "value": 126
+ }
+]

@@ -1,0 +1,49 @@
+---
+title: Sample project
+summary: A placeholder that shows how a project page is put together. The data is made up.
+date: 2026-12-07
+draft: false
+chart:
+  data: sample-series
+  title: Two made-up series, indexed to 100 in 2005
+  subtitle: Placeholder data, 2005 to 2024
+  x: year
+  y: value
+  series: group
+  yLabel: Index
+  source: Generated placeholder values, not real data.
+links:
+  - label: Data and code (add a link)
+    url: https://github.com/
+---
+
+import Chart from '../../components/Chart.astro';
+import rows from '../../data/sample-series.json';
+
+This page is a template. Replace it with a real project by copying this file, changing the
+text, and pointing the chart at your own data.
+
+## How a project page works
+
+The chart above comes from the `chart` block at the top of this file. The block names a JSON
+file in `src/data/`, the columns to plot, and the title and source. The newest project with a
+`chart` block also appears on the home page.
+
+## Charts inside the text
+
+A project can hold more charts in the body. This one draws Series A alone as bars.
+
+<Chart
+  title="Series A as bars"
+  subtitle="Placeholder data"
+  data={rows.filter((d) => d.group === 'Series A')}
+  x="year"
+  y="value"
+  mark="bar"
+  xType="category"
+  yLabel="Index"
+  source="Generated placeholder values, not real data."
+/>
+
+Text continues below a chart as normal. Hover over either chart to read values, and open
+"View the data" for the table.

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entries from '../../components/Entries.astro';
+import { allProjects } from '../../lib';
+
+const projects = await allProjects();
+---
+
+<Base title="Projects" description="Data projects by Garrett Evridge.">
+  <div class="row">
+    <div class="margin"></div>
+    <div>
+      <h1>Projects</h1>
+      <p class="lede">Analyses with the charts, the data, and the method behind each one.</p>
+      <Entries items={projects} base="/projects/" empty="No projects published yet." />
+    </div>
+  </div>
+</Base>

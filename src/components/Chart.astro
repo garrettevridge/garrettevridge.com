@@ -1,0 +1,77 @@
+---
+// An interactive chart with a legend, a data table, and a source line.
+// Use in .mdx files:  <Chart title="…" data={rows} x="year" y="value" series="group" />
+interface Props {
+  title: string;
+  subtitle?: string;
+  data: Record<string, any>[];
+  x: string;
+  y: string;
+  series?: string;
+  mark?: 'line' | 'bar';
+  xType?: 'year' | 'date' | 'category';
+  yLabel?: string;
+  source?: string;
+}
+
+const { title, subtitle, data, x, y, series, mark = 'line', xType = 'year', yLabel, source } = Astro.props;
+const seriesNames: string[] = series ? [...new Set(data.map((d) => String(d[series])))] : [];
+const spec = { data, x, y, series, mark, xType, yLabel, seriesNames };
+
+// Table view: one row per x value, one column per series.
+const xs = [...new Set(data.map((d) => d[x]))];
+const cols = seriesNames.length ? seriesNames : [yLabel ?? y];
+const cell = (xv: any, col: string) => {
+  const row = data.find((d) => d[x] === xv && (!series || String(d[series]) === col));
+  return row ? Number(row[y]).toLocaleString('en-US') : '';
+};
+---
+
+<figure class="chart">
+  <figcaption>
+    <strong>{title}</strong>
+    {subtitle && <span>{subtitle}</span>}
+  </figcaption>
+  {
+    seriesNames.length > 1 && (
+      <ul class="legend">
+        {seriesNames.map((name, i) => (
+          <li>
+            <i style={`background: var(--series-${i + 1})`} />
+            {name}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <div class="plot" data-chart={JSON.stringify(spec)} role="img" aria-label={title}></div>
+  <details>
+    <summary>View the data</summary>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>{x}</th>
+            {cols.map((c) => <th class="num">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {
+            xs.map((xv) => (
+              <tr>
+                <td>{xv}</td>
+                {cols.map((c) => <td class="num">{cell(xv, c)}</td>)}
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {source && <p class="source">Source: {source}</p>}
+</figure>
+
+<script>
+  import { renderCharts } from '../scripts/charts';
+  renderCharts();
+</script>

@@ -1,0 +1,26 @@
+---
+import { monthYear } from '../lib';
+
+interface Props {
+  items: { id: string; data: { title: string; summary: string; date: Date } }[];
+  base: '/projects/' | '/writing/';
+  empty: string;
+}
+const { items, base, empty } = Astro.props;
+---
+
+{
+  items.length ? (
+    <ul class="entries">
+      {items.map((item) => (
+        <li>
+          <a href={`${base}${item.id}/`}>{item.data.title}</a>
+          <p>{item.data.summary}</p>
+          <time datetime={item.data.date.toISOString()}>{monthYear(item.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="empty">{empty}</p>
+  )
+}

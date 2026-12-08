@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Chart from '../../components/Chart.astro';
+import { allProjects, dataset, fullDate } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await allProjects()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, date, chart, links } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={title} description={summary}>
+  <article class="row">
+    <div class="margin">
+      <time datetime={date.toISOString()}>{fullDate(date)}</time>
+    </div>
+    <div>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+      {chart && <Chart {...chart} data={dataset(chart.data)} />}
+      <div class="prose">
+        <Content />
+      </div>
+      {
+        links.length > 0 && (
+          <ul class="links section">
+            {links.map((l) => (
+              <li>
+                <a href={l.url}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </article>
+</Base>

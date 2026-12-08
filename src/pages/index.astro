@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
+import Entries from '../components/Entries.astro';
+import { allProjects, allWriting, dataset } from '../lib';
+
+const projects = await allProjects();
+const writing = await allWriting();
+const featured = projects.find((p) => p.data.chart);
+---
+
+<Base>
+  <section class="row">
+    <div class="margin"></div>
+    <p class="statement">
+      Garrett Evridge works with data and writes about what it shows. This site holds the projects
+      and the writing.
+    </p>
+  </section>
+
+  {
+    featured?.data.chart && (
+      <section class="row">
+        <div class="margin">
+          <h2>Latest project</h2>
+        </div>
+        <div>
+          <Chart {...featured.data.chart} data={dataset(featured.data.chart.data)} />
+          <p class="more">
+            From <a href={`/projects/${featured.id}/`}>{featured.data.title}</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="row">
+    <div class="margin"><h2>Projects</h2></div>
+    <div>
+      <Entries items={projects.slice(0, 4)} base="/projects/" empty="No projects published yet." />
+      {projects.length > 4 && <p class="more"><a href="/projects/">All projects</a></p>}
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="margin"><h2>Writing</h2></div>
+    <div>
+      <Entries items={writing.slice(0, 5)} base="/writing/" empty="No writing published yet." />
+      {writing.length > 5 && <p class="more"><a href="/writing/">All writing</a></p>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .row :global(.chart) {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { allWriting, fullDate } from '../../lib';
+
+export async function getStaticPaths() {
+  return (await allWriting()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, date } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={title} description={summary}>
+  <article class="row">
+    <div class="margin">
+      <time datetime={date.toISOString()}>{fullDate(date)}</time>
+    </div>
+    <div>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>

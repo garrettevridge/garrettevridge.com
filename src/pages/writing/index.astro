@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Entries from '../../components/Entries.astro';
+import { allWriting } from '../../lib';
+
+const writing = await allWriting();
+---
+
+<Base title="Writing" description="Writing by Garrett Evridge.">
+  <div class="row">
+    <div class="margin"></div>
+    <div>
+      <h1>Writing</h1>
+      <p class="lede">Essays, briefs, and notes, newest first.</p>
+      <Entries items={writing} base="/writing/" empty="No writing published yet." />
+    </div>
+  </div>
+</Base>
